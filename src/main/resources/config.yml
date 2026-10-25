@@ -1,10 +1,10 @@
 # Velo Brand Changer
 # A Brand Changer For Velocity
 
-# Brand to show in the server list ping.
-# Supports classic Minecraft formatting codes using ampersands (for example,
-# &c&lExample&r). Codes are converted to section-sign codes in the ping response.
+# Brand To Show In The Server List Ping
+# Supports Classic Minecraft Formatting Codes (For Example &c&lExample&r)
+# Don't Know How? See https://minecraft.wiki/w/Formatting_codes
 brand: "&bVelocity&r"
 
-# Managed by the plugin. Do not edit this value.
-cfg-ver: 1
+# DO NOT EVER THINK ABOUT TOUCHING THIS THING
+cfg-ver: 2

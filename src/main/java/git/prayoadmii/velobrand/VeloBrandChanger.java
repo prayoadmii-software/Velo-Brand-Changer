@@ -14,24 +14,14 @@ import java.io.UncheckedIOException;
 import java.nio.file.Path;
 import org.slf4j.Logger;
 
-@Plugin(
-  id = PluginMetadata.ID,
-  name = PluginMetadata.NAME,
-  version = PluginMetadata.VERSION,
-  description = PluginMetadata.DESCRIPTION
-)
+@Plugin(id = PluginMetadata.ID, name = PluginMetadata.NAME, version = PluginMetadata.VERSION, description = PluginMetadata.DESCRIPTION)
 public final class VeloBrandChanger {
   private final ProxyServer proxyServer;
   private final Logger logger;
   private final ConfigManager configManager;
 
   @Inject
-  public VeloBrandChanger(
-      ProxyServer proxyServer,
-      Logger logger,
-      @DataDirectory Path dataDirectory,
-      @Named(PluginMetadata.ID) PluginContainer pluginContainer
-  ) {
+  public VeloBrandChanger(ProxyServer proxyServer, Logger logger, @DataDirectory Path dataDirectory, @Named(PluginMetadata.ID) PluginContainer pluginContainer) {
     this.proxyServer = proxyServer;
     this.logger = logger;
     this.configManager = new ConfigManager(dataDirectory);
@@ -44,6 +34,7 @@ public final class VeloBrandChanger {
 
     proxyServer.getEventManager().register(pluginContainer, this);
     proxyServer.getEventManager().register(pluginContainer, new PingBrandListener(configManager));
+    
     logger.info("Server-List Ping Brand Set To '{}'!", configManager.getBrand());
   }
 
