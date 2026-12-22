@@ -11,7 +11,9 @@ def pluginId = providers.gradleProperty('pluginId').get()
 def pluginName = providers.gradleProperty('pluginName').get()
 def pluginDescription = providers.gradleProperty('pluginDescription').get()
 def pluginPackage = 'git.prayoadmii.velobrand'
+
 def velocityApiVersion = providers.gradleProperty('velocityApiVersion').get()
+
 def javaVersion = providers.gradleProperty('javaVersion').get()
 def javaReleaseVersion = providers.gradleProperty('javaReleaseVersion').get()
 
@@ -22,6 +24,7 @@ def generatedMetadataFile = generatedMetadataDir.map {
 
 repositories {
     mavenCentral()
+
     maven {
         url = 'https://repo.papermc.io/repository/maven-public/'
     }
@@ -38,10 +41,14 @@ configurations.named('testRuntimeClasspath') {
 
 dependencies {
     compileOnly "com.velocitypowered:velocity-api:${velocityApiVersion}"
+
     annotationProcessor "com.velocitypowered:velocity-api:${velocityApiVersion}"
+
     implementation 'org.yaml:snakeyaml:2.4'
+
     testImplementation "com.velocitypowered:velocity-api:${velocityApiVersion}"
     testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
@@ -68,13 +75,16 @@ sourceSets {
 }
 
 tasks.register('generatePluginMetadata') {
-    inputs.properties([
-        pluginId: pluginId,
-        pluginName: pluginName,
-        pluginVersion: version.toString(),
-        pluginDescription: pluginDescription,
-        pluginPackage: pluginPackage
-    ])
+    inputs.properties(
+        [
+            pluginId: pluginId,
+            pluginName: pluginName,
+            pluginVersion: version.toString(),
+            pluginDescription: pluginDescription,
+            pluginPackage: pluginPackage
+        ]
+    )
+
     outputs.file(generatedMetadataFile)
 
     doLast {
